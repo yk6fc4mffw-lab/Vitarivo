@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server"; import { apiError, parseJson, requireUser } from "@/lib/api"; import { prisma } from "@/lib/prisma"; import { workoutSetSchema } from "@/lib/validations";
+export async function GET(request: Request) { const { response } = await requireUser(); if (response) return response; return NextResponse.json(await prisma.workoutSet.findMany({ where: { workoutId: new URL(request.url).searchParams.get("workoutId") ?? "" } })); }
+export async function POST(request: Request) { try { const { response } = await requireUser(); if (response) return response; return NextResponse.json(await prisma.workoutSet.create({ data: await parseJson(request, workoutSetSchema) }), { status: 201 }); } catch (e) { return apiError(e); } }

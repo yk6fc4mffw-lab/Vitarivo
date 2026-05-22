@@ -1,0 +1,4 @@
+import { NextResponse } from "next/server"; import { apiError, parseJson, requireUser } from "@/lib/api"; import { prisma } from "@/lib/prisma"; import { workoutSetSchema } from "@/lib/validations";
+type RouteContext = { params: Promise<{ id: string }> };
+export async function PUT(request: Request, { params }: RouteContext) { try { const { id } = await params; const { response } = await requireUser(); if (response) return response; return NextResponse.json(await prisma.workoutSet.update({ where: { id }, data: await parseJson(request, workoutSetSchema) })); } catch (e) { return apiError(e); } }
+export async function DELETE(_: Request, { params }: RouteContext) { const { id } = await params; const { response } = await requireUser(); if (response) return response; await prisma.workoutSet.delete({ where: { id } }); return NextResponse.json({ ok: true }); }

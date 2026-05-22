@@ -1,0 +1,4 @@
+"use client";
+import { Button, Card, Field, Input, useToast } from "@/components/ui";
+const fields=["dailyCalories","proteinGoal","carbsGoal","fatGoal","fiberGoal","waterGoal","weeklyWorkoutGoal","stepsGoal","sleepGoal","targetWeight","bodyFatGoal"];
+export function GoalForm({ goal }: { goal: any }) { const {toast}=useToast(); async function save(fd:FormData){const body=Object.fromEntries(fields.map(f=>[f,Number(fd.get(f))]));const r=await fetch("/api/goals",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});toast(r.ok?"Goals saved":"Goal save failed",r.ok?"ok":"error")} return <Card className="p-5"><h2 className="font-black">Edit targets</h2><form action={save} className="mt-4 grid gap-3 md:grid-cols-3">{fields.map(f=><Field key={f} label={f}><Input name={f} type="number" step="0.1" defaultValue={goal[f]}/></Field>)}<Button>Save goals</Button></form></Card> }
